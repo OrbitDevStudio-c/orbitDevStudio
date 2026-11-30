@@ -76,6 +76,9 @@ Landing page for international prospects ("Your Vision. Our Engineering. Worldwi
 
 No offices, international clients, certifications, statistics or testimonials are claimed. The prerender script includes the route, so it is in `sitemap.xml`.
 
+### AI Video Analytics (`/ai-video-analytics`), [AiVideoAnalytics.tsx](src/pages/AiVideoAnalytics.tsx)
+Product page for **SpaceSense AI** (internal name Cabin Monitor): edge-AI video analytics on existing CCTV. Content is in [src/data/aiVideoAnalytics.ts](src/data/aiVideoAnalytics.ts); sections are `Video*.tsx`. It has a hero with a code-drawn camera illustration, overview and how-it-works, 15 built capabilities, an **illustrative** dashboard preview (generic labels and sample values, no real screenshots), industries, what we can build, a filterable roadmap labelled as not yet built, the tech stack, privacy and honest limits, and a FAQ. CTAs go to `/hire` and `/pricing`. In the navbar it sits in the Technology dropdown, and it is in the footer. Per the content brief it shows no accuracy percentages and no gender estimation. Check the SpaceSense AI name for domain and trademark clashes before relying on it.
+
 ### Work (`/portfolio`), [Portfolio.tsx](src/pages/Portfolio.tsx)
 The portfolio and case studies are merged into one page. `/case-studies` redirects here.
 | Section | Content |

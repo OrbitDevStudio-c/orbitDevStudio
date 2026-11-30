@@ -31,6 +31,7 @@ const FAQ = lazy(() => import('./pages/FAQ'));
 const Security = lazy(() => import('./pages/Security'));
 const FreeAudit = lazy(() => import('./pages/FreeAudit'));
 const GlobalSolutions = lazy(() => import('./pages/GlobalSolutions'));
+const AiVideoAnalytics = lazy(() => import('./pages/AiVideoAnalytics'));
 
 function App() {
   return (
@@ -63,6 +64,7 @@ function App() {
                     <Route path="/security" element={<Security />} />
                     <Route path="/free-audit" element={<FreeAudit />} />
                     <Route path="/global-solutions" element={<GlobalSolutions />} />
+                    <Route path="/ai-video-analytics" element={<AiVideoAnalytics />} />
 
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/terms" element={<Terms />} />
