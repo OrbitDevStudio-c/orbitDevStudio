@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { Menu, X, Sun, Moon, ArrowRight, ChevronDown, Building2, Globe, Workflow, Briefcase, CircleHelp, ShieldCheck } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowRight, ChevronDown, Building2, Camera, Globe, Workflow, Briefcase, CircleHelp, ShieldCheck } from 'lucide-react';
 import CompanyLogo from './CompanyLogo';
 import { techStackPages } from '../../data/techStacks';
 import { industries, industryPath } from '../../data/industries';
@@ -16,12 +16,15 @@ const aboutItems = [
   { label: 'Security & Privacy', path: '/security', desc: 'How we protect your data and code.', icon: ShieldCheck },
 ];
 
-const techItems = techStackPages.map(({ navLabel, slug, navDesc, icon }) => ({
-  label: navLabel,
-  path: `/tech/${slug}`,
-  desc: navDesc,
-  icon,
-}));
+const techItems = [
+  ...techStackPages.map(({ navLabel, slug, navDesc, icon }) => ({
+    label: navLabel,
+    path: `/tech/${slug}`,
+    desc: navDesc,
+    icon,
+  })),
+  { label: 'AI Video Analytics', path: '/ai-video-analytics', desc: 'Turn existing CCTV into live analytics.', icon: Camera },
+];
 
 const industryItems = industries.map(({ label, slug, navDesc, icon }) => ({
   label,
