@@ -73,6 +73,89 @@ const logo = (src: string, size: number, title: string): ProjectImage => ({
 
 export const projects: Project[] = [
   {
+    id: 16,
+    slug: 'netraiq',
+    title: 'NetraIQ',
+    industry: 'AI Video Analytics',
+    category: 'AI & SaaS',
+    description: 'Edge-AI video analytics that turns an ordinary office CCTV camera into a smart workspace sensor: people, visits, posture, objects and tables, analysed on a Raspberry Pi 5.',
+    technologies: ['Python', 'YOLO11', 'Raspberry Pi 5', 'Next.js', 'Supabase'],
+    // No public link: the live dashboard shows a real office.
+    liveUrl: '',
+    logo: { src: '/projects/netraiq-logo.webp', width: 900, height: 300, alt: 'NetraIQ logo' },
+    caseStudy: {
+      summary: 'Edge-AI video analytics that turns an existing CCTV camera into live occupancy, visit, activity and asset data, without cloud AI or a GPU.',
+      services: ['AI & Computer Vision', 'Edge / IoT Development', 'Full-Stack Web Development', 'Dashboard Design'],
+      challenge:
+        'Most offices, cafeterias and shop floors already have cameras, but the footage is only watched after something goes wrong. Nobody knows how full a room really is, how long people stay, how tables and cabins are used or which equipment is in the room, unless someone counts by hand.',
+      objective:
+        'Turn a standard IP camera into a sensor that watches for you: analyse video on a small device in the room, send only counts and events to the cloud, and show managers the room live from any browser.',
+      approach: [
+        'Read the camera over RTSP and run all video analysis on a Raspberry Pi 5 in the room, with no cloud AI and no GPU.',
+        'Detected people and objects with YOLO11 and tracked them with ByteTrack, so every person keeps an ID through the scene.',
+        'Kept the same number for a person who leaves and returns, using body and clothing appearance, and the face when it is visible.',
+        'Added pose-based posture and activity checks (sitting, standing, working on a laptop, using a phone), PPE checks and clothing descriptions.',
+        'Built a smart-table mode that follows table state, seats and meal start and finish.',
+        'Sent only counts and events to a Supabase database, and streamed live and raw video through a secure tunnel with no open ports on site.',
+      ],
+      design:
+        'The dashboard leads with the numbers a manager asks first: who is in the room now, visitors today and peak occupancy. Visit logs, table states, room inventory and history charts sit one step below, with online/offline status always visible.',
+      development:
+        'Python on the edge device runs YOLO11 object and pose models, ByteTrack tracking, person re-identification and table monitoring, on a Raspberry Pi 5 connected to a standard Dahua IP camera. Results go to Supabase with real-time updates, and a Next.js dashboard on Vercel shows them on any device. On the Pi’s CPU alone it runs at about 1–2 frames per second, which suits occupancy and activity; an AI accelerator is the next step for real-time speed.',
+      delivered: [
+        'Working live installation: Raspberry Pi 5 with a Dahua IP camera',
+        'Live occupancy, visitors today, peak occupancy and a visit log with entry/exit times and CSV export',
+        'Returning-person recognition and total time per person per day',
+        'Posture, activity, PPE and clothing description per person',
+        'Room inventory counts and an object activity log',
+        'Smart-table mode for seats, food and meal start/finish',
+        'Camera-moved alert, live and raw video feeds and one-click recording on the device',
+        'Live web dashboard with hourly and 30-day history',
+      ],
+    },
+  },
+  {
+    id: 15,
+    slug: 'dineiq',
+    title: 'DineIQ',
+    industry: 'Restaurant Analytics',
+    category: 'AI & SaaS',
+    description: 'AI restaurant analytics on the CCTV cameras a restaurant already has: visitor counts, table status, food detection and meal timing on one live dashboard.',
+    technologies: ['Python', 'YOLO11', 'Computer Vision', 'Next.js', 'Supabase'],
+    // Shown through a recorded demo; there is no public live site.
+    liveUrl: '',
+    logo: { src: '/projects/dineiq-logo.webp', width: 900, height: 507, alt: 'DineIQ logo: Smarter Restaurant Analytics' },
+    caseStudy: {
+      summary: 'Restaurant analytics that turns existing CCTV into live table, guest and meal data, without facial recognition.',
+      services: ['AI & Computer Vision', 'Custom Model Training', 'Full-Stack Web Development', 'Dashboard Design'],
+      challenge:
+        'Restaurant managers run the floor on guesswork. They find out a table needs clearing when a guest complains, staff to a hunch about peak hours, and have no real data on how long meals take or how quickly tables turn over, even though cameras already see the whole dining hall.',
+      objective:
+        'Give restaurants live insight from the cameras they already have, with no new hardware and no extra staff: who is in, which tables are free, occupied or waiting to be cleared, and how long each meal lasts.',
+      approach: [
+        'Detected and counted guests in real time from a fixed CCTV view of the dining hall.',
+        'Followed each table through its states: empty, person present, person with food, food present and items left on the table.',
+        'Fine-tuned our own model for table items: plates, bowls, cups, food, cutlery and bottles.',
+        'Detected when a meal starts and ends from food on the table and eating activity, to measure meal duration and dwell time.',
+        'Recognised returning guests from clothing and appearance only, with no facial recognition.',
+        'Recognised eating, sitting, standing and idle activity, and logged every event to a live dashboard.',
+      ],
+      design:
+        'Each table is a colour-coded status on the dashboard, so a manager can see at a glance which tables are free, which have food waiting and which need clearing. Visitor counts, occupied tables and an activity log sit alongside.',
+      development:
+        'Built on the same edge-AI platform as NetraIQ: YOLO11 detection with a custom model fine-tuned for table items, tracking and appearance-based re-identification, and pose-based eating detection, with results in Supabase and a Next.js dashboard. It connects to existing IP cameras over RTSP.',
+      delivered: [
+        'Real-time people detection and visitor counting',
+        'Table occupancy tracking: empty, occupied, food served, items left and cleared',
+        'Food and dish detection with a custom-trained model',
+        'Meal tracking: when a meal starts, when it ends and how long guests stay',
+        'Eating, sitting, standing and idle activity recognition',
+        'Returning-guest recognition from clothing and appearance, with no facial recognition',
+        'Live web dashboard on any device, plus a recorded product demo',
+      ],
+    },
+  },
+  {
     id: 14,
     slug: 'ravantra',
     title: 'RAVANTRA',

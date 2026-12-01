@@ -95,6 +95,7 @@ function Gallery({ project, images }: { project: Project; images: ProjectImage[]
     return (
       <div className="rounded-2xl border border-dashed border-white/15 light:border-slate-300 p-6 md:p-8">
         <p className="mb-4">The best way to see this project is to try it.</p>
+        {project.liveUrl ? (
         <a
           href={project.liveUrl}
           target="_blank"
@@ -105,6 +106,11 @@ function Gallery({ project, images }: { project: Project; images: ProjectImage[]
         >
           See it live at {host(project.liveUrl)} <ExternalLink size={14} aria-hidden="true" />
         </a>
+        ) : (
+          <Link to="/hire" data-track="book_demo" data-track-location="case-study" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+            Book a live demo <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     );
   }
@@ -225,17 +231,28 @@ export default function CaseStudy() {
           figure={<CaseStudyFigure project={project} />}
           actions={
             <>
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="case_study_live_site"
-                data-track-location="case-study"
-                className="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-bold text-sm"
-              >
-                Visit Live Site <ExternalLink size={15} aria-hidden="true" />
-                <span className="sr-only">(opens {host(project.liveUrl)} in a new tab)</span>
-              </a>
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="case_study_live_site"
+                  data-track-location="case-study"
+                  className="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-bold text-sm"
+                >
+                  Visit Live Site <ExternalLink size={15} aria-hidden="true" />
+                  <span className="sr-only">(opens {host(project.liveUrl)} in a new tab)</span>
+                </a>
+              ) : (
+                <Link
+                  to="/hire"
+                  data-track="book_demo"
+                  data-track-location="case-study"
+                  className="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-bold text-sm"
+                >
+                  Book a Live Demo <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              )}
               <Link
                 to="/hire"
                 data-track="start_project"

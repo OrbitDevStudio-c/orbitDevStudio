@@ -39,7 +39,7 @@ export default function ProjectPreview({ project, variant = 'card', priority = f
         </div>
         <div className="flex-1 flex justify-center min-w-0">
           <div className="bg-[#0B1220]/60 rounded-md px-3 py-1 text-[10px] text-[#94A3B8] font-medium truncate max-w-[240px] border border-white/5">
-            {host(project.liveUrl)}
+            {project.liveUrl ? host(project.liveUrl) : 'Demo on request'}
           </div>
         </div>
       </div>

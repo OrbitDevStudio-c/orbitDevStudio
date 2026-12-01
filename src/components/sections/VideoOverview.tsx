@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { howItWorks, PRODUCT_NAME } from '../../data/aiVideoAnalytics';
 import GradientIcon from '../ui/GradientIcon';
 
@@ -21,7 +22,9 @@ export default function VideoOverview() {
                 {PRODUCT_NAME} connects to a standard IP camera, analyses the video on a compact device in the room, and sends only counts and events to the cloud. Managers see who is in, how long they stay, how tables and spaces are used and which items are in the room, from any browser.
               </p>
               <p className="rounded-xl border border-accent/30 bg-accent/10 p-4 text-[14px] text-white light:text-slate-800">
-                The system is working today on a live installation: a Raspberry Pi 5 connected to a standard Dahua IP camera, with a live web dashboard.
+                The system is working today on a live installation: a Raspberry Pi 5 connected to a standard Dahua IP camera, with a live web dashboard. Read the{' '}
+                <Link to="/case-studies/netraiq" className="font-semibold text-accent hover:underline">NetraIQ</Link> and{' '}
+                <Link to="/case-studies/dineiq" className="font-semibold text-accent hover:underline">DineIQ</Link> case studies.
               </p>
             </div>
           </div>

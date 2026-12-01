@@ -69,7 +69,7 @@ export default function PortfolioGrid() {
                     </div>
                     <div className="flex-1 flex justify-center">
                       <div className="bg-[#0B1220]/60 rounded-md px-3 py-1 text-[10px] text-[#94A3B8] font-medium truncate max-w-[200px] border border-white/5">
-                        {project.liveUrl.replace('https://', '')}
+                        {project.liveUrl ? project.liveUrl.replace('https://', '') : 'Demo on request'}
                       </div>
                     </div>
                   </div>
@@ -122,14 +122,25 @@ export default function PortfolioGrid() {
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-center gap-3">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-primary flex items-center justify-center gap-2 text-xs px-4 py-2.5 rounded-lg w-fit"
-                    >
-                      Live Demo <ExternalLink size={14} />
-                    </a>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-primary flex items-center justify-center gap-2 text-xs px-4 py-2.5 rounded-lg w-fit"
+                      >
+                        Live Demo <ExternalLink size={14} />
+                      </a>
+                    ) : (
+                      <Link
+                        to="/hire"
+                        data-track="book_demo"
+                        data-track-location="portfolio-grid"
+                        className="btn-primary flex items-center justify-center gap-2 text-xs px-4 py-2.5 rounded-lg w-fit"
+                      >
+                        Book a Demo
+                      </Link>
+                    )}
                     <Link
                       to={caseStudyPath(project.slug)}
                       data-track="view_case_study"

@@ -84,7 +84,7 @@ The portfolio and case studies are merged into one page. `/case-studies` redirec
 | Section | Content |
 |---|---|
 | `PortfolioHero` | Intro |
-| `PortfolioGrid` | Filterable grid of 13 real projects: RAVANTRA (E-commerce); ProBuild ERP (Industrial); Royal Wedding Invitation, Elegant Wedding (Wedding); Orbit Food, BookVerse (E-commerce); HireNova, KnowledgeVoice (AI & SaaS); ShivedLife Medicare, PharmaCare Platform (Healthcare); Aura Design Studio, Designerss Creative (Architecture); Navnidhi Trading (Corporate). Each card has **View Case Study** |
+| `PortfolioGrid` | Filterable grid of 15 real projects: NetraIQ, DineIQ (AI & SaaS); RAVANTRA (E-commerce); ProBuild ERP (Industrial); Royal Wedding Invitation, Elegant Wedding (Wedding); Orbit Food, BookVerse (E-commerce); HireNova, KnowledgeVoice (AI & SaaS); ShivedLife Medicare, PharmaCare Platform (Healthcare); Aura Design Studio, Designerss Creative (Architecture); Navnidhi Trading (Corporate). Each card has **View Case Study** |
 | `PortfolioCTA` | "Your Project Could Be Next" |
 
 ### Case study pages (`/case-studies/:slug`), [CaseStudy.tsx](src/pages/CaseStudy.tsx)
@@ -337,7 +337,7 @@ Deployed on Vercel from the `main` branch. Vercel serves `dist/` and deploys eve
 
 The site avoids presenting unverified facts as real. These items need the owner's input:
 - **Pricing guide**: sample ranges and currency rates in `api/_lib/pricingGuide.js`.
-- **Case studies**: client names, results and testimonials are hidden until real ones are added to `src/data/projects.ts` (`client`, `testimonial`). HireNova has no screenshot (logo only); its live URL is https://hire-nova-six.vercel.app/.
+- **Case studies**: client names, results and testimonials are hidden until real ones are added to `src/data/projects.ts` (`client`, `testimonial`). HireNova has no screenshot (logo only); its live URL is https://hire-nova-six.vercel.app/. NetraIQ and DineIQ show logos only and have no public live link (`liveUrl: ''`), so their cards and case studies show **Book a Demo** (→ `/hire`) instead of a live-site button.
 - **Testimonials** (homepage): they use stock avatars from randomuser.me and include 3-star reviews. Replace them with verified client testimonials and real photos, or remove them.
 - **Stats**: About (10+ products, 24/7 support, 15+ technologies) and StoryStats numbers.
 - **FAQ / Pricing answers**: code ownership, hosting accounts, maintenance scope, payment milestones.
