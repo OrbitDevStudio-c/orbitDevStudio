@@ -81,7 +81,7 @@ export const industries: Industry[] = [
       },
     ],
     builds: ['Patient portals', 'Appointment scheduling', 'Telemedicine', 'Clinical knowledge search', 'Pharmacy & e-prescriptions', 'Role-based admin dashboards'],
-    related: ['shivedlife-medicare', 'pharmacare-platform'],
+    related: ['shivedlife-medicare', 'novacure-pharma'],
   },
   {
     slug: 'manufacturing',

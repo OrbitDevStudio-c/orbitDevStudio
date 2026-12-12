@@ -163,7 +163,7 @@ export interface GlobalIndustry {
 }
 
 export const globalIndustries: GlobalIndustry[] = [
-  { title: 'Healthcare & Medical', icon: HeartPulse, description: 'Clinic, pharmacy and patient-facing platforms where clarity and trust matter.', to: '/industries/healthcare', projects: ['shivedlife-medicare', 'pharmacare-platform'] },
+  { title: 'Healthcare & Medical', icon: HeartPulse, description: 'Clinic, pharmacy and patient-facing platforms where clarity and trust matter.', to: '/industries/healthcare', projects: ['shivedlife-medicare', 'novacure-pharma'] },
   { title: 'E-commerce & Retail', icon: ShoppingCart, description: 'Online stores and multi-category commerce built around the customer’s buying journey.', to: '/industries/ecommerce-retail', projects: ['ravantra', 'orbit-food', 'bookverse'] },
   { title: 'Architecture & Interior Design', icon: Ruler, description: 'Portfolio-led sites that let the work speak and turn visitors into enquiries.', to: '/industries', projects: ['aura-design-studio', 'designerss-creative'] },
   { title: 'Restaurants & Hospitality', icon: UtensilsCrossed, description: 'Menus, ordering and order tracking designed for speed and reliability.', to: '/industries', projects: ['dineiq', 'orbit-food'] },

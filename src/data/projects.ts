@@ -62,7 +62,7 @@ export const TECH_CHIP_COLORS = ['amber', 'blue', 'purple', 'green', 'cyan'] as 
 export type TechChipColor = (typeof TECH_CHIP_COLORS)[number];
 
 /** Portfolio grid filter buttons (order is part of the existing UI). */
-export const PORTFOLIO_CATEGORIES = ['All', 'Architecture', 'Healthcare', 'Corporate', 'E-commerce', 'Wedding', 'Industrial', 'AI & SaaS'];
+export const PORTFOLIO_CATEGORIES = ['All', 'Architecture', 'Healthcare', 'Corporate', 'E-commerce', 'Wedding', 'Industrial', 'Education', 'AI & SaaS'];
 
 const logo = (src: string, size: number, title: string): ProjectImage => ({
   src,
@@ -152,6 +152,143 @@ export const projects: Project[] = [
         'Eating, sitting, standing and idle activity recognition',
         'Returning-guest recognition from clothing and appearance, with no facial recognition',
         'Live web dashboard on any device, plus a recorded product demo',
+      ],
+    },
+  },
+  {
+    id: 19,
+    slug: 'navira-international-school',
+    title: 'Navira International School',
+    industry: 'Education',
+    category: 'Education',
+    description: 'A 22-page school website with an orbit-themed design, six learning-stage pages, an admissions enquiry flow backed by a database and a protected admin area for the admissions office.',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'GSAP'],
+    liveUrl: 'https://navira-international-school.vercel.app/',
+    logo: { src: '/projects/navira-logo.webp', width: 900, height: 602, alt: 'Navira International School logo' },
+    screenshot: {
+      src: '/projects/navira.webp',
+      width: 1440,
+      height: 900,
+      alt: 'Navira International School homepage with the headline "Where Curiosity Becomes a Journey." and orbit rings',
+    },
+    caseStudy: {
+      summary: 'A multi-page school website with online admissions enquiries, a database-backed admin area and an animated orbit-themed design.',
+      client: 'Concept build for a new school',
+      services: ['UI/UX Design', 'Full-Stack Web Development', 'Motion Design', 'SEO'],
+      challenge:
+        'Parents choose a school online long before they visit. They want to understand each stage of schooling, the campus and life beyond the classroom, and they want an easy way to enquire. The admissions office, in turn, needs every enquiry in one place instead of scattered across phone calls and inboxes.',
+      objective:
+        'Build a premium school website that explains every stage from toddler to Grade 12, turns interest into admissions enquiries and gives the admissions office a secure place to review them, without publishing any detail the school has not yet confirmed.',
+      approach: [
+        'Planned 22 public pages across About, Academics, Campus, Beyond Academics, Life at Navira, Admissions, News, Contact and FAQs.',
+        'Gave each of the six learning stages its own page with focus areas, teaching approach, the move to the next stage and an enquiry call-to-action.',
+        'Built validated admissions and contact forms with shared client and server schemas, rate limiting and a honeypot, saving every enquiry to PostgreSQL.',
+        'Added an admin area behind Auth.js sign-in where the admissions office lists and reviews enquiries and contact messages.',
+        'Kept unconfirmed facts (board, fees, address, leadership names, results) as "To be announced" in one config file, and labelled sample news and stock photography clearly.',
+      ],
+      design:
+        'An orbit theme drawn from the school\'s emblem: midnight navy, royal blue and gold, orbit rings, sparkles and arch-framed photography, with Sora headings and the Sanskrit motto in Devanagari. The homepage hero shows a planet travelling its orbit, and an Academics mega menu previews every stage.',
+      development:
+        'Next.js 16 with the App Router and Partial Prerendering, TypeScript, Tailwind CSS v4 and shadcn/ui. Motion handles scroll reveals and menus, and GSAP drives the hero orbit; all animation respects reduced-motion settings. Enquiries are stored through Prisma 7 in PostgreSQL, the admin uses Auth.js v5, and Sentry is ready for monitoring. The site generates its own sitemap, robots rules, Open Graph images and School structured data.',
+      delivered: [
+        'Live website at navira-international-school.vercel.app',
+        '22 public pages, including six learning-stage pages from toddler to Grade 12',
+        'Admissions enquiry and contact forms saved to a PostgreSQL database',
+        'Protected admin area for the admissions office',
+        'Animated orbit hero, learning-journey timeline, filterable gallery with lightbox and events calendar',
+        'SEO set-up: sitemap, robots rules, structured data and per-page metadata',
+        'Keyboard-accessible menus, tabs, accordions and forms',
+      ],
+    },
+  },
+  {
+    id: 18,
+    slug: 'greenscape',
+    title: 'GreenScape',
+    industry: 'Plant Nursery & Landscaping',
+    category: 'Corporate',
+    description: 'A premium website for a plant nursery and landscape company, covering nursery collections, landscape services, green technology, projects and plant-care guides on one page.',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React Hook Form', 'Zod'],
+    liveUrl: 'https://greenscape-xeum.vercel.app/',
+    logo: { src: '/projects/greenscape-logo.webp', width: 900, height: 217, alt: 'GreenScape logo' },
+    screenshot: {
+      src: '/projects/greenscape.webp',
+      width: 1440,
+      height: 900,
+      alt: 'GreenScape homepage with the headline "Grown in our nursery. Rooted in your landscape." over tropical foliage',
+    },
+    caseStudy: {
+      summary: 'A website for a plant nursery and landscape company that takes visitors from the plants it grows to the landscapes it builds.',
+      client: 'Demonstration project',
+      services: ['Brand Identity', 'UI/UX Design', 'Frontend Development', 'SEO'],
+      challenge:
+        'A business that grows its own plants, designs landscapes and installs greenhouses and irrigation does a lot of different things. Visitors need to understand all of it quickly, see real work and get in touch, without wading through a dozen disconnected pages.',
+      objective:
+        'Present the nursery, landscape services and green technology as one clear story, from healthy stock to finished landscape, and make it easy to ask for a quote.',
+      approach: [
+        'Created the brand system first: a leaf logo cut by contour lines, a deep green and electric lime palette, and contour-line textures for dark sections.',
+        'Organised twelve offerings into three groups: Nursery, Landscape & Garden, and Green Technology.',
+        'Laid out the page as a journey: nursery collections, services, gallery, projects, process, sustainability, facts, testimonials, plant-care guides, FAQ and contact.',
+        'Let projects and plant-care guides open in place from shareable links, so visitors never lose their spot on the page.',
+        'Built an enquiry form validated with Zod that hands the message to WhatsApp or email, so no server or database is needed.',
+      ],
+      design:
+        'Space Grotesk headings with an italic Playfair accent word, numbered section labels and a scrolling plant ticker. Electric lime is kept for calls to action on dark backgrounds, and small text on light backgrounds uses darker shades that meet WCAG AA contrast.',
+      development:
+        'Next.js 16 with the App Router and static prerendering, strict TypeScript and Tailwind CSS v4 design tokens. All business details live in one config file and all copy in typed data files, so a real client\'s content can replace the sample content without touching layout code. Photography is served through next/image as AVIF and WebP.',
+      delivered: [
+        'Live website at greenscape-xeum.vercel.app, with clearly labelled sample content',
+        'Brand identity: logo, palette, typography and contour pattern',
+        'Nursery collections, twelve services in three groups and a projects carousel with detail views',
+        'Animated process timeline, sustainability section, facts and testimonials',
+        'Plant-care guides that open in place',
+        'WhatsApp and email enquiry form with validation',
+        'SEO set-up: metadata, structured data, sitemap and robots rules',
+      ],
+    },
+  },
+  {
+    id: 17,
+    slug: 'verdant-x',
+    title: 'VERDANT-X',
+    industry: 'Flower Nursery',
+    category: 'Corporate',
+    description: 'A single-page website for a boutique flower nursery, with an editorial layout, a featured-flower index, a photo gallery with lightbox and soft, petal-led motion.',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
+    liveUrl: 'https://verdant-x.vercel.app/',
+    logo: { src: '/projects/verdant-x-logo.webp', width: 900, height: 584, alt: 'VERDANT-X logo' },
+    screenshot: {
+      src: '/projects/verdant-x.webp',
+      width: 1440,
+      height: 900,
+      alt: 'VERDANT-X homepage with the headline "Let Life Bloom Beautifully." beside an arched photo of a rose bouquet',
+    },
+    caseStudy: {
+      summary: 'A single-page website for a boutique flower nursery that shows its blooms with an editorial layout and gentle motion.',
+      client: 'Demonstration project',
+      services: ['UI/UX Design', 'Frontend Development', 'Motion Design'],
+      challenge:
+        'Flowers are bought on feeling. A boutique nursery needs a website that feels as fresh as its blooms and still tells visitors quickly what it grows, what it is known for and how to get in touch.',
+      objective:
+        'Create a soft, premium single page that shows the collections and featured flowers, brings the garden to life and leads to a clear call to visit or contact.',
+      approach: [
+        'Structured the page as a short visit: hero, collections, featured flowers, the garden experience, why VERDANT-X, gallery and a final call to action.',
+        'Presented six collections (roses, tulips, orchids, sunflowers, peonies and seasonal blooms) as a photo grid.',
+        'Built a featured-flower index that swaps the photo and details as visitors move through the list.',
+        'Added a gallery with a lightbox built on the native dialog element, with arrow-key and Escape support.',
+        'Kept all copy, contact details and photos in one content file, so the nursery can update the site without touching the sections.',
+      ],
+      design:
+        'Ivory and blush pink with a deeper berry rose for accent text, so it meets contrast. Large serif headlines with an italic word, arched photo frames, drifting petals, botanical line drawings and a scrolling marquee give it a calm, editorial feel.',
+      development:
+        'Next.js 16 with the App Router, React 19, Tailwind CSS v4 and Motion. Photography is self-hosted and served through next/image with blur placeholders. Every animation, including the CSS petals and marquee, turns off for visitors who prefer reduced motion, and the page includes SEO metadata, JSON-LD and generated social images.',
+      delivered: [
+        'Live website at verdant-x.vercel.app',
+        'Brand logo and mark prepared for web, favicon and social previews',
+        'Collections grid, featured-flower index and garden experience section',
+        'Gallery with an accessible, keyboard-operable lightbox',
+        'Reveal, mask and petal animations that respect reduced-motion settings',
+        'Skip link, semantic landmarks and a keyboard-operable mobile menu',
       ],
     },
   },
@@ -542,42 +679,47 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    slug: 'pharmacare-platform',
-    title: 'PharmaCare Platform',
+    slug: 'novacure-pharma',
+    title: 'NovaCure Pharma',
     industry: 'Healthcare & Pharma',
     category: 'Healthcare',
-    description: 'A demonstration platform for pharmaceutical product management, architected to handle complex data tables while staying secure and efficient.',
-    technologies: ['React', 'Node.js', 'Tailwind CSS'],
+    description: 'A multi-page corporate website for a pharmaceutical company, with a searchable catalogue of 23 products, generated PDF datasheets, R&D and manufacturing pages and an interactive global network map.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     liveUrl: 'https://pharmaceutical-demo.vercel.app/',
+    logo: logo('/projects/novacure-logo.webp', 256, 'NovaCure Pharma'),
     screenshot: {
-      src: '/projects/pharmacare.webp',
+      src: '/projects/novacure.webp',
       width: 1440,
-      height: 666,
-      alt: 'PharmaCare Platform product management interface',
+      height: 900,
+      alt: 'NovaCure Pharma homepage with the headline "Engineering the Future of Pharmaceutical Science." beside a laboratory photograph',
     },
     caseStudy: {
-      summary: 'A pharmaceutical product management demo, built to keep complex data tables secure and efficient.',
-      client: 'Demonstration project',
-      services: ['UI/UX Design', 'Full-Stack Web Development', 'Data-Heavy Interfaces'],
+      summary: 'A corporate website for a pharmaceutical company, with a filterable product catalogue, downloadable datasheets and clear R&D and manufacturing pages.',
+      client: 'Demonstration project (fictional company)',
+      services: ['UI/UX Design', 'Corporate Website Development', 'Motion Design', 'SEO'],
       challenge:
-        'Pharmaceutical product data is dense: many products, many attributes and tables that quickly become hard to read and slow to work with. Any platform managing that data also has to handle it securely.',
+        'Pharmaceutical buyers, partners and distributors want to find a product, check its details and download its documentation quickly, and they judge a manufacturer by how clearly it explains its research, manufacturing and quality systems. Many pharma websites bury this in PDFs and long pages, or overstate certifications they cannot back up.',
       objective:
-        'Demonstrate a product management platform that keeps complex data tables usable, secure and efficient.',
+        'Show a modern, accessible pharma corporate website where visitors can browse and filter the product range, download datasheets, understand R&D and manufacturing, and send a pre-filled enquiry, while stating clearly that all content is fictional.',
       approach: [
-        'Started from the data: products, their attributes and the tables used to manage them.',
-        'Designed table views for working with dense records.',
-        'Built a Node.js backend to serve and manage product data.',
-        'Styled with Tailwind CSS for a consistent, maintainable UI.',
+        'Planned the site around what visitors look for: company, products, research, manufacturing, global presence, insights and contact.',
+        'Built a catalogue of 23 products in 7 categories with search, filters for category, dosage form and therapeutic area, sorting, removable filter chips and shareable category links.',
+        'Gave every product its own page with identification, packaging and storage tables, related products and an enquiry form pre-filled with the product.',
+        'Generated a real PDF datasheet for every product with a small built-in writer, so no extra library was needed.',
+        'Explained R&D, the development lifecycle, manufacturing, quality and testing in plain language, with a section on certifications that claims nothing the company does not hold.',
       ],
       design:
-        'A clean, utilitarian interface where the data tables lead, with spacing and hierarchy chosen to keep dense information readable.',
+        'A clinical blue-to-teal palette on white and navy, Inter type with large editorial headings, and rounded cards. The homepage hero pairs a laboratory photograph with drawn molecules, a DNA helix and an orbit ring, and each therapeutic area has its own colour on product packs and tags.',
       development:
-        'A React front end and Node.js backend, styled with Tailwind CSS, and built to handle complex tabular data securely and efficiently.',
+        'Next.js 16 with the App Router, React 19, TypeScript and Tailwind CSS v4, with all pages statically generated from typed data files. Framer Motion drives headline reveals, count-up statistics, a scroll-driven milestone timeline and the animated product grid, all respecting reduced-motion settings. The sitemap, robots rules and Open Graph tags are generated from the same data.',
       delivered: [
-        'Live demo at pharmaceutical-demo.vercel.app',
-        'Product management interface built around complex data tables',
-        'React and Node.js application',
-        'Tailwind CSS component styling',
+        'Live website at pharmaceutical-demo.vercel.app, with clearly labelled fictional content',
+        'Product catalogue of 23 products with search, filters, sorting and product detail pages',
+        'Downloadable PDF datasheet for every product',
+        'About, Research, Manufacturing and Insights pages, with leadership profiles and a milestone timeline',
+        'Interactive global network map with offices and supply network views',
+        'Enquiry forms pre-filled from the product or topic',
+        'SEO set-up: per-page metadata, sitemap, robots rules and Open Graph images',
       ],
     },
   },

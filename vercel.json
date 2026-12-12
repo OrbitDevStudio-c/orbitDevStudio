@@ -5,6 +5,7 @@
     { "source": "/technologies", "destination": "/tech", "permanent": true },
     { "source": "/contact", "destination": "/hire", "permanent": false },
     { "source": "/case-studies", "destination": "/portfolio", "permanent": true },
-    { "source": "/process", "destination": "/about#process", "permanent": true }
+    { "source": "/process", "destination": "/about#process", "permanent": true },
+    { "source": "/case-studies/pharmacare-platform", "destination": "/case-studies/novacure-pharma", "permanent": true }
   ]
 }
