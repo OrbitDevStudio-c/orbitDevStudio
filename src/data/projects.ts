@@ -156,6 +156,51 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 20,
+    slug: 'florevia',
+    title: 'Florévia',
+    industry: 'Artificial Flowers & Wedding Décor',
+    category: 'Wedding',
+    description: 'A premium website for a supplier of artificial flowers, wedding garlands and event décor, with a filterable catalogue, an enquiry shortlist, occasion-by-occasion décor pages and a WhatsApp-ready quote form.',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Motion'],
+    liveUrl: 'https://florevia-tau.vercel.app/',
+    logo: { src: '/projects/florevia-logo.webp', width: 900, height: 382, alt: 'Florévia logo: Every Celebration in Bloom' },
+    screenshot: {
+      src: '/projects/florevia.webp',
+      width: 1440,
+      height: 900,
+      alt: 'Florévia homepage with the headline "Flowers That Make Every Celebration Unforgettable." beside an arched photo of a floral wedding aisle',
+    },
+    caseStudy: {
+      summary: 'A website for an artificial flower and wedding décor supplier that turns browsing into bulk quote requests.',
+      services: ['UI/UX Design', 'Frontend Development', 'Motion Design', 'SEO'],
+      challenge:
+        'Couples, planners and decorators buying artificial flowers in bulk need to trust that they look real, see what is available and ask for a quote for their exact event. A product list alone does not show how the flowers look at a mandap, a haldi or a reception, and quote requests sent without event details lead to slow back-and-forth.',
+      objective:
+        'Build an elegant website that shows the range and the finished décor, collects everything needed for a quote in one step, and never loses an enquiry, even before a CRM is connected.',
+      approach: [
+        'Planned the site around how buyers decide: Home, Collections, Weddings & Events, Gallery, About and Contact.',
+        'Built a catalogue of 20 products in 10 categories (roses, orchids, marigolds, jasmine, garlands, bouquets, hanging décor, backdrops, strings and custom) with search, category filters kept in the URL and minimum order quantities on every card.',
+        'Added an enquiry shortlist, so visitors can collect products while browsing and send them with their quote request.',
+        'Gave each of eight occasions, from wedding ceremonies and mandaps to haldi, birthdays and corporate events, its own editorial chapter on the décor page, followed by the working process.',
+        'Built a quote form validated with Zod on both the browser and the server. It forwards each enquiry to a webhook (Zapier, Make, a CRM) and, when none is set up, offers a WhatsApp message with every detail filled in.',
+      ],
+      design:
+        'Ivory, blush and champagne with deep wine accents, Cormorant Garamond headlines with an italic gold word and Manrope for body text. Arched photo frames, drifting petals, a scrolling marquee and a pinned horizontal collections section give the site a calm, editorial feel.',
+      development:
+        'Next.js 16 with the App Router and Cache Components, React 19, TypeScript and Tailwind CSS v4. GSAP ScrollTrigger drives parallax, pinning and scrubbing, Motion handles masked word and image reveals, and Lenis provides smooth scrolling, all using one shared ease and all turned off for visitors who prefer reduced motion. Business details live in one config file, photos are static imports with blur placeholders, and the site generates its own sitemap and robots rules.',
+      delivered: [
+        'Live website at florevia-tau.vercel.app',
+        'Catalogue of 20 products with search, category filters and an enquiry shortlist',
+        'Weddings & Events page with eight occasion chapters and the décor process',
+        'Filterable masonry gallery with a keyboard- and swipe-friendly lightbox',
+        'Quote request form with webhook delivery and a pre-filled WhatsApp fallback',
+        'Floating WhatsApp button and a photography credits page',
+        'SEO set-up: per-page metadata, sitemap and robots rules',
+      ],
+    },
+  },
+  {
     id: 19,
     slug: 'navira-international-school',
     title: 'Navira International School',
